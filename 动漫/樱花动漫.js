@@ -499,7 +499,7 @@ async function detail(params) {
             }
         }
         if (totalEpisodes === 0) {
-            totalEpisodes = 24;
+            totalEpisodes = 2004;
         }
 
         const vodId = videoId.replace(/^\/+|\/+$/g, '').split('/').pop();
