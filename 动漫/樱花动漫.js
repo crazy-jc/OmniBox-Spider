@@ -2,8 +2,8 @@
 // @author 
 // @description 刮削：支持，弹幕：支持，嗅探：支持
 // @dependencies: axios, cheerio
-// @version 1.0.0
-// @downloadURL https://gh-proxy.org/https://github.com/tardlk/OmniBox-Spider/raw/refs/heads/main/动漫/樱花动漫.js
+// @version 1.0.1
+// @downloadURL https://gh-proxy.org/https://github.com/crazy-jc/OmniBox-Spider/raw/refs/heads/main/动漫/樱花动漫.js
 /**
 * ============================================================================
 * 樱花动漫资源 - OmniBox 爬虫脚本（添加弹幕支持）
@@ -75,7 +75,7 @@ const decodeMeta = (str) => {
 function preprocessTitle(title) {
     if (!title) return "";
     return title
-        .replace(/4[kK]|[xX]26[45]|720[pP]|1080[pP]|2160[pP]/g, " ")
+        .replace(/4[kK]|[xX]26[45]|2160[pP]|1080[pP]|720[pP]/g, " ")
         .replace(/[hH]\.?26[45]/g, " ")
         .replace(/BluRay|WEB-DL|HDR|REMUX/gi, " ")
         .replace(/\.mp4|\.mkv|\.avi|\.flv/gi, " ");
@@ -120,7 +120,7 @@ function extractEpisode(title) {
     const bracketMatch = processedTitle.match(/[\[\(【(](\d{1,3})[\]\)】)]/);
     if (bracketMatch) {
         const num = bracketMatch[1];
-        if (!["720", "1080", "480"].includes(num)) return num;
+        if (!["4K", "2160", "1080", "720", "480"].includes(num)) return num;
     }
 
     return "";
